@@ -1,0 +1,133 @@
+/* Container styles */
+  .SalesSummary h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    text-align: center;
+    animation: fadeInUp 0.5s ease forwards;
+  }
+  
+  .SalesSummary ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+    
+  }
+  
+  .SalesSummary li {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  
+  .SalesSummary li .status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .SalesSummary li span {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  
+  /* Success and error status colors */
+  .SalesSummary .status span {
+    font-weight: bold;
+  }
+  
+  .SalesSummary .status .success {
+    color: #28a745;
+  }
+  
+  .SalesSummary .status .failure {
+    color: #dc3545;
+  }
+  
+  /* Fade-in animation */
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Bounce effect for the icons */
+  @keyframes bounceIn {
+    0%, 100% {
+      transform: scale(0.9);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+  
+  /* Icon styles */
+  .SalesSummary li svg {
+    animation: bounceIn 0.6s ease-in-out forwards;
+  }
+  
+  .SalesSummary li .success svg {
+    color: #28a745;
+  }
+  
+  .SalesSummary li .failure svg {
+    color: #dc3545;
+  }
+  
+  /* Status message animations */
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Additional hover effect for the summary container */
+  .SalesSummary:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+  }
+  
+
+
+  .loaderpay {
+    width: 50px;
+    aspect-ratio: 1;
+    display: grid;
+    border-radius: 50%;
+    background:
+      linear-gradient(0deg ,rgb(0 0 0/50%) 30%,#0000 0 70%,rgb(0 0 0/100%) 0) 50%/8% 100%,
+      linear-gradient(90deg,rgb(0 0 0/25%) 30%,#0000 0 70%,rgb(0 0 0/75% ) 0) 50%/100% 8%;
+    background-repeat: no-repeat;
+    animation: l23 1s infinite steps(12);
+  }
+  .loaderpay::before,
+  .loaderpay::after {
+     content: "";
+     grid-area: 1/1;
+     border-radius: 50%;
+     background: inherit;
+     opacity: 0.915;
+     transform: rotate(30deg);
+  }
+  .loaderpay::after {
+     opacity: 0.83;
+     transform: rotate(60deg);
+  }
+  @keyframes l23 {
+    100% {transform: rotate(1turn)}
+  }

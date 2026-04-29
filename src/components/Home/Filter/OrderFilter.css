@@ -1,0 +1,184 @@
+.order-filter-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    height: 50%;
+    padding: 20px;
+    max-width: 400px;
+    width: 80%;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #000000;
+}
+
+.close-button:hover {
+    background-color: red;
+    color: #fdfdfd;
+}
+
+.filter-button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.filter-button:hover {
+    background-color: #0056b3;
+}
+
+.filter-icon {
+    margin-right: 5px;
+}
+
+.order-filter-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-filter-label {
+    font-weight: bold;
+    margin-bottom: 10px; /* Adjusted */
+}
+
+
+.order-filter-select {
+    background-color: #f9f9f9;
+}
+
+
+
+
+/* Container for the entire modal content */
+.modal-content {
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    position: relative;
+  }
+  
+  /* Header styling */
+  .modal-header {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+  }
+  
+  /* Body styling */
+  .modal-body {
+    font-size: 16px;
+    color: #555555;
+  }
+  
+  /* Label styling */
+  .modal-body label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 10px;
+  }
+  
+  /* Styling for radio options */
+  .radiooptions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding-left: -20px;
+    margin-bottom: 20px;
+  }
+  
+  .radiooptions input[type="radio"] {
+    accent-color: #ff5722; /* Orange accent color */
+    cursor: pointer;
+    padding-left: -20px; /* Space between radio button and label */
+  }
+  
+  .radiooptions label {
+    font-size: 16px;
+    color: #333333;
+    cursor: pointer;
+    padding-left: -20px;
+    transition: color 0.3s ease;
+  }
+  
+  .radiooptions label:hover {
+    color: #ff5722; /* Orange color on hover */
+  }
+  
+  .radiooptions input[type="radio"]:checked + label {
+    font-weight: 700;
+  }
+  
+  /* Select dropdown styling */
+  select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    color: #333333;
+    margin-top: 10px;
+  }
+  
+  /* Footer styling */
+  .modal-footer {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .modal-footer button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  
+  .modal-footer .btn-primary {
+    background-color: #ff5722; /* Orange for primary button */
+    border: none;
+    color: white;
+  }
+  
+  .modal-footer .btn-secondary {
+    background-color: #999999; /* Gray for secondary button */
+    border: none;
+    color: white;
+  }
+  

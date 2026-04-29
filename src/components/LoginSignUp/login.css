@@ -1,0 +1,59 @@
+.logistics{
+    color: darkgreen;
+}
+
+.layout {
+    
+    background-color: rgba(255, 255, 255, 0.3);
+    min-height: 100vh;
+    background: url('./DSC08347.jpg') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  
+/* Mobile styles */
+@media (max-width: 767px) {
+    .login-form {
+      max-width: 200%;
+      padding: 20px 20px 20px 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 0;
+      box-shadow: none;
+    }
+  
+    .logistics h2 {
+        width: 210px;
+        
+        margin-left: 19px;
+      font-size: 18px;
+    }
+  
+    .login-form-forgot {
+        /* width: 100px; */
+      font-size: 12px;
+    }
+  
+    .login-form-button {
+        width: 100px;
+      font-size: 14px;
+    }
+  
+    .ant-col-offset-12 {
+        width: 100px;
+      margin-left: 90px !important;
+    }
+  
+    .ant-col-span-12 {
+      width: 90%;
+    }
+  
+    .layout .ant-row {
+        width: 100%;
+      margin: 0;
+    }
+  
+    .footer {
+      font-size: 12px;
+    }
+  }
+  

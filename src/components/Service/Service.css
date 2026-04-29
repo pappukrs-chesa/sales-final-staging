@@ -1,0 +1,244 @@
+.service-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #ffffff;
+  padding: 18px 28px;
+
+  /* Attractive border */
+  border: 1px solid #d8d8d8;
+  border-radius: 10px;
+
+  /* Soft shadow for premium UI */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+
+  margin-bottom: 20px;
+}
+
+.service-title {
+  font-size: 26px;
+  color: #222;
+
+  /* subtle underline */
+  position: relative;
+  margin: 0;
+}
+
+
+.service-page-info {
+  font-size: 16px;
+  font-weight: 600;
+  background: #f3f8ff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #0053a6;
+  border: 1px solid #cfe1ff;
+}
+
+
+
+
+/* Table styles */
+.service-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.service-table {
+    overflow-y: auto;
+}
+
+.service-table th,
+.service-table td {
+    padding: 4px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.service-table th {
+    cursor: pointer;
+    background-color: #b8c8c9;
+}
+
+.service-table th:hover {
+    background-color: #e0e0e0;
+}
+
+.service-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.service-table tr:hover {
+    background-color: #f0ecec;
+}
+
+.error-icon {
+    margin-left: 8px;
+    color: red;
+    font-size: 1.2em;
+}
+/* Mobile Styles */
+@media only screen and (max-width: 768px)  {
+  .sales-dashboard.sidebar-open {
+    margin-left: 0;
+    width: 100%;
+    overflow: hidden;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+  }
+
+  .ledger-sub-container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .ledger-container {
+    padding: 15px;
+    margin-top: 5px;
+    border-radius: 10px;
+  }
+
+  .ledger-card, .ledger-card2 {
+    width: 80%;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ledger-card:hover, .ledger-card2:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .ledger-card h2, .ledger-card2 h2 {
+    font-size: 1.4em;
+  }
+
+  .ledger-card h3, .ledger-card2 h3 {
+    font-size: 1.2em;
+  }
+
+  .ledger-card p, .ledger-card2 p {
+    font-size: 1.2em;
+  }
+
+  .ledger-card-sub {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .sales-summary {
+    padding: 12px;
+    border-radius: 5px;
+  }
+
+  .sales-summary h3 {
+    font-size: 1.2em;
+  }
+
+  .sales-summary li {
+    margin: 5px 0;
+    font-size: 1em;
+  }
+
+  .status {
+    font-size: 1.1em;
+  }
+
+  .status svg {
+    margin-right: 5px;
+  }
+}
+
+.service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    background: #fff;
+    margin-bottom: 15px;
+}
+
+.service-title {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.service-right-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Search Container */
+.top-search-wrapper {
+    position: relative;
+    width: 220px;
+}
+
+.top-search-input {
+    width: 100%;
+    padding: 7px 35px 7px 10px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+/* On focus subtle highlight */
+.top-search-input:focus {
+    border-color: #888;
+}
+
+/* Search Icon right inside box */
+.top-search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: #727272;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+
+@media only screen and (min-width: 1480px) {
+  .sales-dashboard.sidebar-open {
+    margin-left: 250px; 
+    width: calc(100% - 250px);
+    overflow: hidden;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+  }
+}
+
+@media screen and (max-width: 1280px) {
+  .sales-dashboard.sidebar-open {
+    margin-left: 250px; 
+    width: calc(100% - 250px);
+    overflow: hidden;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+  }
+}
+
+
+@supports (-webkit-touch-callout: none) {
+  .sales-dashboard.sidebar-open {
+    margin-left: 250px; 
+    width: calc(100% - 250px);
+  }
+
+  .ledger-container {
+    padding: 20px;
+    -webkit-border-radius: 12px; 
+  }
+
+  .ledger-card:hover, .ledger-card2:hover {
+    -webkit-transform: translateY(-5px); 
+    -webkit-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
+  }
+}

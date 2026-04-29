@@ -1,0 +1,188 @@
+
+.view-page {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.dialogue-fetch-button{
+    height: 40px;
+    width: 20%;
+    border-radius: 20px;
+    background-color: rgb(212, 235, 169);
+    margin-top: 3%;
+ }
+ .sales-data-won{
+    display: flex;
+    gap: 50px;
+ }
+
+ .dialogue-fetch-button:hover{
+    background-color: yellowgreen;
+ }
+
+table {
+    background-color: #f9f9f9;
+
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.follow-up-section, .update-lead-section {
+    margin-top: 20px;
+}
+
+
+button:hover {
+    background-color: #0056b3;
+}
+
+input[type="date"] {
+    padding: 8px;
+    margin-right: 10px;
+}
+
+.top-buttons{
+    margin-left: 65%;
+    justify-content: space-between;
+    gap: 5px;
+}
+ .action-button{
+    margin-left: 10px;
+ }
+
+.lead-details{
+  overflow-x: scroll;
+}
+
+ /* For screens smaller than 776px */
+@media (max-width: 776px) {
+
+  .sales-dashboard {
+    padding: 10px;
+    background-color: #f9f9f9;
+  }
+
+  .first {
+    background-color: #f2f2f2;
+    padding: 15px;
+    /* text-align: center; */
+    position: relative;
+    top: 0;
+  }
+
+  .first p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin: 0;
+    font-weight: bold;
+    position: relative;
+    /* text-align: center; */
+    line-height: 1.5;
+  }
+
+  .first a {
+    display: inline-block;
+    text-decoration: none;
+    color: #007bff;
+    font-size: 14px;
+    margin-left: 5px;
+  }
+
+  .main-content {
+    left: 0;
+    padding: 10px;
+  }
+
+  .view-page {
+    padding: 10px;
+    overflow-x: hidden;
+  }
+
+  .top-buttons {
+    display: flex;
+    flex-direction: row;
+    margin-left: 0;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .action-button {
+    padding: 10px;
+    font-size: 14px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    width: 100%;
+    transition: background-color 0.3s ease;
+  }
+
+  .action-button:hover {
+    background-color: #0056b3;
+  }
+
+  h2 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  .lead-details {
+    overflow-x: scroll;
+  }
+
+  .products-display{
+    overflow-x: scroll;
+  }
+
+  .follow-up-section{
+    overflow-x: scroll;
+  }
+
+  .dialog {
+    width: 90%;
+    max-width: 400px;
+    height: auto;
+    max-height: 80%;
+  }
+
+  textarea,
+  input[type="text"] {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .dialogue-button,
+  .dialogue-fetch-button {
+    width: 100%;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  }
+  
+ 

@@ -1,0 +1,132 @@
+.reward-card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reward-card-container {
+  position: relative;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 30%;
+  z-index: 1000;
+}
+
+.reward-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* width: fit-content; */
+  max-width: 30%;
+  margin: 10px;
+  font-family: "Arial", sans-serif;
+}
+
+.reward-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.reward-card-content p {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.reward-card-content .points {
+  background-color: white;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.coupon-container {
+  width: 90%;
+  max-width: 400px;
+  /* margin: 20px auto; */
+  padding: 0px;
+  background: #fff;
+  /* border: 2px solid #dcdcdc; */
+  /* border-radius: 10px; */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.coupon-message {
+  color: rgb(250, 250, 250);
+  font-size: 24px;
+  font-weight: bold;
+  padding: 10px;
+  text-align: center;
+  font-family: "Pacifico", cursive;
+  background: rgba(0, 0, 0, 0.6);
+  /* border-radius: 10px; */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.coupon-details {
+  background: #f9f9f9;
+  padding: 20px;
+}
+
+.coupon-code {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin: 10px 0;
+}
+
+.total-saving {
+  font-size: 20px;
+  font-weight: bold;
+  color: #6e6e6e;
+  margin: 20px 0 0;
+}
+
+.wave-border {
+  margin-top: 10px;
+}
+
+@keyframes fadeInOut {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+}

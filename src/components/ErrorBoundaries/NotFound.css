@@ -1,0 +1,81 @@
+/* NotFound.css */
+.not-found-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #f0f0f5;
+    padding: 5px;
+    text-align: center;
+    margin: auto;
+  }
+  
+  .not-found-content {
+    max-width: 600px;
+    padding: 10px;
+    border-radius: 10px;
+    /* background-color: white; */
+    /* box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); */
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .error-title {
+    font-size: 3rem;
+    color: #ff4c4c;
+    margin-bottom: 10px;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .error-message {
+    font-size: 1.25rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .error-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .back-button {
+    font-size: 1rem;
+    padding: 12px 24px; /* Increased padding for a more spacious feel */
+    background-color: #da1616; /* Base color */
+    color: white; /* Text color */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    font-weight: bold; /* Bold text for emphasis */
+  }
+  
+  .back-button:hover {
+    background-color: #e6990b; /* Color change on hover */
+    transform: translateY(-2px); /* Slight lift effect on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Deeper shadow on hover */
+  }
+  
+  .back-button:active {
+    transform: translateY(1px); /* Slight press down effect on click */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Reset shadow on click */
+  }
+  
+  /* Simple fade-in animation */
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  

@@ -1,0 +1,447 @@
+.notification-container {
+  left: 78%;
+  top: -20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.notification-list {
+  max-height: 300px; /* Adjust the height as needed */
+  overflow-y: auto;
+}
+
+
+.bulb-info {
+  background-color: transparent; /* Change this to your desired button color */
+  border: none;
+  color: rgb(5, 5, 5);
+  padding: 10px 20px;
+  font-size: 21px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* General hover bulge effect */
+.cart-button:hover,
+.lead-notification-button:hover,
+.bulb-info:hover {
+  transform: scale(1.1);
+  background-color: transparent;
+}
+
+
+/* Hover effect for Notification (Entry) button */
+.lead-notification-button:hover {
+  animation: jiggle 0.5s ease-in-out forwards;
+}
+
+/* Hover effect for Bulb button */
+.bulb-info:hover {
+  animation: bulbGlow 1s infinite;
+}
+
+/* Cart button animation: Moves slightly */
+@keyframes cartMove {
+  0%, 100% {
+    transform: translateX(0) scale(1.1); /* Maintain bulge on hover */
+  }
+  50% {
+    transform: translateX(10px) scale(1.1); /* Move cart to the right while bulging */
+  }
+}
+
+/* Notification button animation: Jiggling effect */
+@keyframes jiggle {
+  0% { transform: rotate(0deg) scale(1.1); }
+  25% { transform: rotate(10deg) scale(1.1); }
+  50% { transform: rotate(0deg) scale(1.1); }
+  75% { transform: rotate(-10deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1.1); }
+}
+
+/* Bulb button animation: Glowing effect */
+@keyframes bulbGlow {
+  0% {
+    color: #FFD700;
+    transform: scale(1.5); /* Keep bulging */
+  }
+  50% {
+    color: #cabc3d;
+    transform: scale(1.5); /* Maintain scale */
+  }
+  100% {
+    color: #FFD700;
+    transform: scale(1.5); /* Maintain scale */
+  }
+}
+
+.unread-count {
+  position: absolute;
+  top: -5px;
+  right: 0px;
+  background-color: #ff5722;
+  color: #fff; 
+  font-size: 12px;
+  font-weight: bold;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  justify-content: center;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2); 
+}
+
+.entry:hover .unread-count {
+  top: -10px;
+  left: 40px;  
+}
+
+.cart-button {
+  position: relative;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  font-size: 1.2rem;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.cart-button:hover {
+  transform: scale(1.1) translateX(5px);
+  transition: transform 0.2s ease-in-out;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: #ff5722;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.lead-notification-button{
+  position: relative;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  font-size: 1.2rem;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.account-info {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.account-icon {
+  margin-right: 5px;
+}
+
+.user-name {
+  font-size: 14px;
+  color: #333;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.2);
+  }
+}
+
+.party-popper-animate {
+  animation: partyPopper 1s ease-out forwards;
+}
+
+@keyframes partyPopper {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  40% {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(1.8);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.notification-modal-overlay {
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.model-notifications-content{
+  display: flex;
+}
+
+.notification-modal {
+  max-height: 600px;
+  position: fixed;
+  margin-top: 10%;
+  margin-bottom: 6%;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  max-width: 80%;
+  z-index: 1900;
+  overflow-y: scroll;
+  animation: slideIn 0.3s forwards;
+  color: #161515;
+}
+
+.leads-list {
+  list-style: none;
+  border: none;
+  padding: 0;
+}
+
+.lead-item {
+  gap: 40px;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+.mark-as-read-button {
+  background-color: #28a745; /* Green button color */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mark-as-read-button:hover {
+  background-color: #218838; /* Darker green on hover */
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.exit {
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: #777;
+  transition: transform 0.3s ease; /* Add transition for smooth effect */
+}
+
+.exit:hover {
+  background: none; /* Ensure background remains transparent on hover */
+  color: #e91d1d; /* Keep the color the same on hover */
+  transform: scale(1.2); /* Zoom effect on hover */
+}
+
+
+.notification-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+  transition: opacity 0.3s ease;
+}
+
+.notification-item.read {
+  opacity: 0.5;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-actions {
+  margin-left: 10px;
+}
+
+.read-button {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.read-button:hover {
+  background-color: #218838;
+}
+
+@keyframes pointPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes popperEffect {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+.point-animation {
+  animation: pointPulse 1s ease-in-out;
+}
+
+.popper-effect {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 1) 40%, transparent 70%);
+  border-radius: 50%;
+  animation: popperEffect 1s ease-in-out forwards;
+  pointer-events: none;
+}
+
+
+/* Mobile styles */
+@media screen and (max-width: 768px) {
+  
+  .notification-container {
+    position: fixed;
+    margin-top: 32px;
+    margin-left: -12%;
+    display: flex;
+    flex-direction: row;
+    /* align-items: center; */
+    padding: 0px;
+    z-index: 999;
+  }
+
+  .cart-button, .entry, .bulb-info {
+    /* width: 90%; */
+    margin: 5px 0;
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  /* .cart-count {
+    font-size: 2px;
+    position: absolute;
+    top: 5px;
+    left: 60px;
+    background-color: red;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 50%;
+  } */
+
+  .exit {
+    display: block;
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .leads-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .lead-item {
+    margin-bottom: 15px;
+    padding: 10px;
+    /* background-color: #161515; */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .lead-details-notify {
+    font-size: 14px;
+    color: #161515;
+  }
+
+  .mark-as-read-button {
+    display: block;
+    margin: 10px auto 0;
+    font-size: 14px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007bff;
+    color: #fff;
+    cursor: pointer;
+  }
+}

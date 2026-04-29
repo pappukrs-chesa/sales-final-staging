@@ -1,0 +1,698 @@
+/* OpenLeads.css */
+
+/* General container styles */
+.open-leads-container {
+    display: flex;
+    font-family: 'Arial', sans-serif;
+}
+
+.content-container {
+    flex-grow: 1;
+    padding: 20px;
+    transition: margin-left 0.3s;
+}
+
+.content-container.open {
+    margin-left: 250px;
+}
+
+
+.content-container.close {
+    margin-left: -210px;
+}
+
+/* Header styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    color: #09191f;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.search-filter-container{
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.filter-oldornew {
+    margin-top: 10px;
+}
+
+.filter-oldornew button {
+    background-color: black; /* Default background color */
+    color: white; /* Default text color */
+    border: none;
+    padding: 10px 20px;
+    margin-right: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.filter-oldornew button:hover {
+    background-color: darkgray; /* Slightly lighter background on hover */
+}
+
+.filter-oldornew button.active-filter {
+    background-color: rgb(101, 101, 241); /* Active background color */
+    color: white; /* Active text color */
+}
+
+.filter-oldornew button:focus {
+    outline: none;
+}
+
+
+.search-container input {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Table styles */
+.leads-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leads-table{
+    overflow-y: auto;
+}
+
+
+.leads-table th, .leads-table td {
+    padding: 4px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.leads-table th {
+    cursor: pointer;
+    background-color: #b8c8c9;
+}
+
+.leads-table th:hover {
+    background-color: #e0e0e0;
+}
+
+.leads-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.leads-table tr:hover {
+    background-color: #f0ecec;
+}
+
+.error-icon {
+    margin-left: 8px;
+    color: red;
+    font-size: 1.2em;
+}
+
+/* Button styles */
+button {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:hover {
+    background-color: #ddd;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button[onClick] {
+    background-color: #4CAF50;
+    color: white;
+}
+
+button[onClick]:hover {
+    background-color: #45a049;
+}
+
+button[onClick="handleLossClick"] {
+    background-color: #f44336;
+    color: white;
+}
+
+button[onClick="handleLossClick"]:hover {
+    background-color: #e53935;
+}
+
+button[onClick="handleWonClick"] {
+    background-color: #008CBA;
+    color: white;
+}
+
+button[onClick="handleWonClick"]:hover {
+    background-color: #007bb5;
+}
+
+/* OpenLeads.css */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.pagination button {
+    background-color: #dde1e6; /* Primary color */
+    border: none;
+    color: rgb(8, 8, 8);
+    padding: 10px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    font-size: 14px;
+}
+
+.pagination button:hover {
+    background-color: #3d87e7; /* Darker shade for hover */
+    transform: translateY(-2px);
+}
+
+.pagination button.active {
+    background-color: #28a745; /* Different color for active page */
+    cursor: default;
+}
+
+.pagination button:disabled {
+    background-color: #cccccc; /* Disabled button color */
+    cursor: not-allowed;
+}
+
+.pagination button:disabled:hover {
+    transform: none;
+    background-color: #cccccc;
+}
+
+.pagination span {
+    margin: 0 10px;
+    color: #6c757d; /* Gray color for ellipsis */
+    font-size: 16px;
+}
+
+.pagination button#prev, 
+.pagination button#next {
+    background-color: #6c757d; /* Different color for prev/next */
+}
+
+.pagination button#prev:hover, 
+.pagination button#next:hover {
+    background-color: #5a6268; /* Hover color for prev/next */
+}
+
+
+/* OpenLeads.css */
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.dialog {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    width: 400px;
+    max-width: 90%;
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dialog-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.close-lead-button {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.close-lead-button:hover {
+    color: #f44336;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+textarea {
+    width: 95%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    resize: vertical;
+    margin-bottom: 20px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.dialogue-button {
+    background-color: #4CAF50;
+    color: rgb(37, 35, 35);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.dialogue-button:hover {
+    background-color: #45a049;
+}
+
+.dialogue-button:last-child {
+    background-color: #60a6f5;
+}
+
+.dialogue-button:last-child:hover {
+    background-color: #4dc3f1;
+}
+
+/* General button styles */
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #ddd;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button.close-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+button.close-button:hover {
+    color: red;
+}
+
+
+/* Dialog styles */
+.dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    z-index: 1000;
+    max-width: 500px;
+    width: 100%;
+}
+
+.dialog-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.dialog-content h3 {
+    margin-top: 0;
+}
+
+.dialog-body p {
+    margin: 10px 0;
+}
+
+.dialog-body label {
+    display: block;
+    margin: 10px 0;
+}
+
+.dialog-body textarea {
+    width: 100%;
+    height: 100px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    resize: none;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.dialog-actions button {
+    margin-left: 10px;
+}
+
+.action-button.disabled-button {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    pointer-events: none; /* Disables hover effects */
+  }
+  
+  .action-button.disabled-button:hover {
+    background-color: #cccccc;
+    /* Optional: Add a tooltip or any other indication that it's disabled */
+    position: relative;
+  }
+  
+  .action-button.disabled-button:hover::after {
+    content: "Disabled due to future date";
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  
+.close-button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    align-self: flex-end;
+}
+
+.toggle-follow-up-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    align-items: center;
+  }
+  
+  .toggle-follow-up-button span {
+    font-size: 16px;
+    margin-right: 5px;
+  }
+
+  .hourglass-icon {
+    color: gray;
+    margin-left: 1px;
+    font-size: 12px;
+  }
+
+  .star-icon {
+    color: gold;  
+    margin-left: 5px;
+    font-size: 12px;
+  }
+  
+  /* Styles for Down Chevron */
+  .toggle-follow-up-button .down-chevron {
+    transform: rotate(0deg);
+    transition: transform 0.3s ease;
+  }
+  
+  /* Styles for Right Chevron */
+  .toggle-follow-up-button .right-chevron {
+    transform: rotate(90deg);
+    transition: transform 0.3s ease;
+  }
+  
+  /* Changing chevron direction on button click */
+  .toggle-follow-up-button.active .down-chevron {
+    transform: rotate(180deg);
+  }
+  
+  .toggle-follow-up-button.active .right-chevron {
+    transform: rotate(270deg);
+  }
+  
+  .toggle-follow-up-button:hover{
+    background-color: transparent;
+  }
+
+  .export-button {
+    display: flex;
+    margin-top: 10px;
+    align-items: center;
+    background-color: #0d0e0d; 
+    color: white; /* White text */
+    border: none; /* Remove border */
+    padding: 10px 15px; /* Padding */
+    height: fit-content;
+    text-align: center; /* Center text */
+    text-decoration: none; /* Remove underline */
+    display: inline-flex; /* Inline Flexbox for icon and text */
+    font-size: 16px; /* Font size */
+    cursor: pointer; /* Pointer cursor on hover */
+    border-radius: 5px; /* Rounded corners */
+    transition: background-color 0.3s, transform 0.2s; /* Smooth transition */
+}
+
+.export-button:hover {
+    background-color: #45a049; /* Darker green on hover */
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+.export-button .anticon {
+    margin-right: 8px; /* Space between icon and text */
+}
+
+@keyframes spinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .spinner {
+    margin-left: 50%;
+    margin-top: 15%;
+    width: 50px;
+    height: 50px;
+    border: 8px solid rgba(0, 0, 255, 0.1); /* Light blue background */
+    border-left-color: #4597e4; /* Blue color */
+    border-radius: 50%;
+    animation: spinner 1s linear infinite;
+  }
+
+/* Media Queries for responsiveness */
+@media (max-width: 768px) {
+
+    .sales-dashboard-chesa.sidebar-open {
+        margin-left: 0;
+        width: 100%;
+      }
+
+    .sales-dashboard-chesa.sidebar-closed {
+        margin-left: -3px;
+        overflow-y: hidden;
+        width: 100%;
+      }
+
+    .sidebar-container {
+        width: 200px;
+    }  
+
+    .first {
+        padding: 15px;
+        position: relative;
+        top: 10px;
+      }
+    
+      .first p {
+        font-size: 12px;
+        margin: 0;
+        font-weight: bold;
+        position: relative;
+        /* text-align: center; */
+      }
+    
+      .first a {
+        text-decoration: none;
+        font-size: 12px;
+        /* margin-left: 5px; */
+      }
+    
+      .header h1.company-name1 {
+        font-size: 16px;
+        position: relative;
+        top: 5px;
+        /* text-align: center; */
+      }
+    
+      .main-content {
+        overflow-x: hidden;
+        padding: 10px;
+        margin-top: 0px;
+      }
+    
+      .search-filter-container {
+        display: flex;
+        flex-direction: column;
+        margin-left: -10px;
+        /* align-items: center; */
+        gap: 10px;
+      }
+    
+      .filter-oldornew {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 8px;
+        /* gap: 8px; */
+        /* justify-content: center; */
+      }
+    
+      .filter-oldornew button {
+        padding: 10px 12px;
+        font-size: 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    
+      .forecast-lead-button {
+        padding: 8px 12px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+    
+      .search-bar-container {
+        width: 65%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+      }
+    
+      .search-bar {
+        width: 80%;
+        padding: 8px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+    
+      .clear-icon {
+        cursor: pointer;
+        font-size: 18px;
+        color: #888;
+      }
+    
+      .export-button {
+        margin-top: -50px;
+        margin-bottom: 20px;
+        width: 80px;
+        font-size: 12px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        /* background-color: #17a2b8; */
+        color: white;
+        cursor: pointer;
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 10px;
+        font-size: 14px;
+        margin-left: 100px;
+      }
+    
+      .pagination button {
+        padding: 8px 10px;
+        font-size: 14px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background-color: #f9f9f9;
+        color: #333;
+        cursor: pointer;
+        transition: background-color 0.3s, color 0.3s;
+      }
+    
+      .pagination button:hover {
+        background-color: #007bff;
+        color: #fff;
+      }
+    
+      .pagination button.active {
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+        border-color: #007bff;
+      }
+    
+      .pagination span {
+        padding: 8px;
+        font-size: 14px;
+        color: #666;
+      }
+}
+
+@media (max-width: 480px) {
+    .sidebar-container {
+        width: 150px;
+    }
+    .content-container {
+        margin-left: 150px;
+    }
+}
