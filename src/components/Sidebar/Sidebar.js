@@ -11,6 +11,7 @@ import {
   CheckCircle,
   Wrench,
   PersonFillAdd,
+  Cash,
   BoxArrowRight,
   ChevronBarLeft,
   ChevronUp,
@@ -22,6 +23,8 @@ import {
   HouseFill,
 } from "react-bootstrap-icons";
 import { toast, ToastContainer } from "react-toastify";
+import { Modal } from "antd";
+import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { useSidebar } from "../../ContextAPI/SidebarContext";
 import { useAuth } from "../../ContextAPI/AuthContext";
 
@@ -39,9 +42,23 @@ const Sidebar = () => {
   const employeeId = sessionStorage.getItem("employeeID");
   const canAccessService = employeeId === "640" || employeeId === "12";
 
-  const handleLogout = () => {
-    logout(navigate); // Call the logout function from AuthContext
-    toast.error("Logout Successful");
+  const handleLogout = (e) => {
+    // The button is wrapped in a <Link to="/">, so stop the auto-navigate
+    // until the user confirms.
+    e?.preventDefault?.();
+    Modal.confirm({
+      title: "Log out?",
+      icon: <ExclamationCircleOutlined />,
+      content: "You'll need to sign in again to access the dashboard.",
+      okText: "Logout",
+      okButtonProps: { danger: true },
+      cancelText: "Cancel",
+      centered: true,
+      onOk: () => {
+        logout(navigate);
+        toast.success("Logged out successfully");
+      },
+    });
   };
 
   const toggleSubmenu = (menu) => {
@@ -250,6 +267,70 @@ const Sidebar = () => {
                     onMouseOut={(e) => (e.target.style.color = "#BFB1AE")}
                   >
                     Open Leads
+                  </span>
+                </Link>
+              </li>
+            </ul>
+          )}
+          <li
+            className={`sidebar-option1 ${location.pathname.startsWith("/tada") ? "active" : ""}`}
+            onClick={() => toggleSubmenu("tada")}
+          >
+            <Cash className="sidebar-icon" />
+            <button className="toggle-button-1">
+              {openSubmenu === "tada" ? <ChevronUp /> : <ChevronDown />}
+            </button>
+            <span className="text" onClick={() => toggleSubmenu("tada")}>
+              TADA
+            </span>
+          </li>
+          {openSubmenu === "tada" && (
+            <ul className="sub-options">
+              <li className="sub-option">
+                <Link to="/tada/submit">
+                  <span
+                    className="text"
+                    style={{ color: "#BFB1AE" }}
+                    onMouseOver={(e) => (e.target.style.color = "#ffa353")}
+                    onMouseOut={(e) => (e.target.style.color = "#BFB1AE")}
+                  >
+                    Submit TADA
+                  </span>
+                </Link>
+              </li>
+              <li className="sub-option">
+                <Link to="/tada/history">
+                  <span
+                    className="text"
+                    style={{ color: "#BFB1AE" }}
+                    onMouseOver={(e) => (e.target.style.color = "#ffa353")}
+                    onMouseOut={(e) => (e.target.style.color = "#BFB1AE")}
+                  >
+                    My History
+                  </span>
+                </Link>
+              </li>
+              <li className="sub-option">
+                <Link to="/tada/approvals">
+                  <span
+                    className="text"
+                    style={{ color: "#BFB1AE" }}
+                    onMouseOver={(e) => (e.target.style.color = "#ffa353")}
+                    onMouseOut={(e) => (e.target.style.color = "#BFB1AE")}
+                  >
+                    Approvals
+                  </span>
+                </Link>
+              </li>
+              <li className="sub-option">
+                <Link to="/tada/manage">
+                  <span
+                    className="text"
+                    style={{ color: "#BFB1AE" }}
+                    onMouseOver={(e) => (e.target.style.color = "#ffa353")}
+                    onMouseOut={(e) => (e.target.style.color = "#BFB1AE")}
+                  >
+                    Manage (Unified)
                   </span>
                 </Link>
               </li>

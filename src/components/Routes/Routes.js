@@ -22,6 +22,10 @@ import  Home  from '../Home/Home';
 import LeadsCard from '../Home/cards/LeadsCard';
 import Achievements from '../Pages/Gamification/Cards/Achievements/Achievements';
 import LeaderBoard from '../Pages/Gamification/Cards/LeaderBoard/LeaderBoard';
+import TadaSubmit from '../Pages/TADA/TadaSubmit';
+import TadaHistory from '../Pages/TADA/TadaHistory';
+import TadaManagerApproval from '../Pages/TADA/TadaManagerApproval';
+import TadaUnified from '../Pages/TADA/TadaUnified';
 
 const AppRoutes = () => {
   const [ user, setUser ]= useState();
@@ -69,6 +73,10 @@ const AppRoutes = () => {
         <Route path='/ind-order-details/:id' element={<IndOrderDetails/>}/>
         <Route path='/new-order-form' element={<NewOrderForm/>}/>
         <Route path='/dealer' element={<Dealer/>}/>
+        <Route path='/tada/submit' element={<TadaSubmit/>}/>
+        <Route path='/tada/history' element={<TadaHistory/>}/>
+        <Route path='/tada/approvals' element={<TadaManagerApproval/>}/>
+        <Route path='/tada/manage' element={<TadaUnified/>}/>
       </>
     ) : (
       <Route path="*" element={<Navigate to="/" state={{ from: location }} />} />

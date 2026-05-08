@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(curl:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(Get-ChildItem -Path \"E:\\\\CHESA\\\\technician-dashboard\" -Directory)",
+      "Bash(Select-Object Name)",
+      "Bash(Get-ChildItem -Path \"E:\\\\CHESA\\\\service_dashboard\" -Directory)",
+      "Bash(Get-ChildItem -Path \"E:\\\\CHESA\\\\sales-final-staging\" -Force)",
+      "Bash(Select-Object Name, PSIsContainer)",
+      "Bash(node -e \"const i = require\\('react-bootstrap-icons'\\); console.log\\('Cash:', typeof i.Cash\\); console.log\\('dayjs:', typeof require\\('dayjs'\\)\\);\")",
+      "Bash(npx vite *)"
     ]
   }
 }

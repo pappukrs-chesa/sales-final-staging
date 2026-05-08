@@ -174,14 +174,11 @@ const Service = () => {
             const result = await response.json();
 
             if (result?.value) {
-                // filter technicians by source
-                const filtered = result.value.filter(t => t.source === "cdcsl");
+                // Show technicians from all SAP DBs (cdcsl + chesa_inc + ashva)
+                const technicians = result.value;
 
-                // save to state
-                setTechnicians(filtered);
-
-                // save to session for fast reloads
-                sessionStorage.setItem("technicians", JSON.stringify(filtered));
+                setTechnicians(technicians);
+                sessionStorage.setItem("technicians", JSON.stringify(technicians));
             }
         } catch (err) {
             console.error("Error fetching technicians", err);

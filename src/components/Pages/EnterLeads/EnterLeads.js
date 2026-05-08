@@ -3,6 +3,7 @@ import "./EnterLeads.css";
 import Sidebar from "../../Sidebar/Sidebar";
 import { useSidebar } from "../../../ContextAPI/SidebarContext";
 import Select from "react-select";
+import { Skeleton } from "antd";
 import "../../Dashboard/Allorders.css";
 import NotificationButton from "../../../Notification/NotificationButton";
 import { useNavigate } from "react-router-dom";
@@ -495,10 +496,6 @@ const EnterLeads = () => {
     fetchProducts();
   }, []);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
   const customStyles = {
     control: (provided) => ({
       ...provided,
@@ -563,6 +560,34 @@ const EnterLeads = () => {
                 <div className="lead-submit-loader"></div>
               </div>
             )}
+            {loading ? (
+              <div className="form-container">
+                {Array.from({ length: 14 }).map((_, i) => (
+                  <div className="form-group" key={i}>
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{
+                        width: 120,
+                        height: 14,
+                        marginBottom: 8,
+                        borderRadius: 4,
+                      }}
+                    />
+                    <Skeleton.Input
+                      active
+                      block
+                      style={{ height: 36, borderRadius: 4 }}
+                    />
+                  </div>
+                ))}
+                <Skeleton.Button
+                  active
+                  block
+                  style={{ height: 40, borderRadius: 4, marginTop: 12 }}
+                />
+              </div>
+            ) : (
             <form onSubmit={handleSubmit} className="form-container">
               <div className="form-group">
                 <label>Customer Name: </label>
@@ -843,6 +868,7 @@ const EnterLeads = () => {
                 {isLeadLoading ? "Submitting..." : "Submit Lead"}
               </button>
             </form>
+            )}
             {showRewardCardEnterLead && (
               <RewardCard
                 points={earnedPointsEnterLead}

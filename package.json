@@ -89,6 +89,7 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
+    "build:staging": "vite build --mode staging",
     "test": "react-scripts test",
     "preview": "vite preview",
     "lint": "eslint src/**/*.js"

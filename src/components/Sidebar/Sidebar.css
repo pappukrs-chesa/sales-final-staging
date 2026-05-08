@@ -1,376 +1,353 @@
-/* Sidebar Styles */
+/* =========================================================
+   Sidebar — SaaS-style
+   Design tokens up top so the rest of the file is readable.
+   ========================================================= */
+
+:root {
+  --sb-bg:           #0e1420;
+  --sb-bg-hover:     rgba(255, 255, 255, 0.04);
+  --sb-bg-active:    rgba(255, 163, 83, 0.12);
+  --sb-text:         #d8dbe1;
+  --sb-text-muted:   #8b949e;
+  --sb-accent:       #ffa353;
+  --sb-accent-soft:  rgba(255, 163, 83, 0.18);
+  --sb-divider:      rgba(255, 255, 255, 0.06);
+  --sb-danger:       #ff7b72;
+  --sb-width-open:   248px;
+  --sb-width-closed: 64px;
+}
+
+/* ---------- shell ---------- */
 .sidebar1 {
-  background-color: #101924;
-  width: 240px;
+  background: var(--sb-bg);
+  width: var(--sb-width-open);
   height: 100%;
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
-  overflow-y: auto;
-  padding-top: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: width 0.3s ease;
   z-index: 999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--sb-divider);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  transition: width 0.2s ease;
+}
+.sidebar1.closed { width: var(--sb-width-closed); }
+
+/* ---------- header / logo ---------- */
+.sidebar-header2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 12px 12px;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--sb-divider);
+}
+.company-logo1 {
+  width: 100px;
+  height: auto;
+  max-height: 50px;
+  object-fit: contain;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+/* ---------- nav list ---------- */
+.sidebar-options1 {
+  list-style: none;
+  margin: 0;
+  padding: 10px 8px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+.sidebar-options1::-webkit-scrollbar { width: 6px; }
+.sidebar-options1::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+.sidebar-options1::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- nav row ---------- */
+.sidebar-option1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin: 1px 0;
+  border-radius: 8px;
+  color: var(--sb-text);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.sidebar-option1 a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+.sidebar-option1:hover { background: var(--sb-bg-hover); }
+
+.sidebar-option1.active {
+  background: var(--sb-bg-active);
+  color: var(--sb-accent);
+}
+.sidebar-option1.active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--sb-accent);
+  border-radius: 0 3px 3px 0;
+}
+
+/* ---------- icons ---------- */
+.sidebar-icon {
+  color: var(--sb-text-muted);
+  font-size: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  transition: color 0.15s ease;
+}
+.sidebar-option1:hover .sidebar-icon,
+.sidebar-option1.active .sidebar-icon {
+  color: var(--sb-accent);
+}
+
+/* ---------- text ---------- */
+.text {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- chevron toggle inside an item ---------- */
+.toggle-button-1 {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--sb-text-muted);
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.toggle-button-1:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--sb-text);
+}
+.toggle-button-1:focus { outline: none; }
+.toggle-button-1 svg { width: 12px; height: 12px; }
+
+/* ---------- submenus ---------- */
+.sub-options {
+  list-style: none;
+  padding: 2px 0 4px 28px;
+  margin: 0 0 4px;
+  display: flex;
+  flex-direction: column;
+}
+.sub-option { padding: 0; }
+.sub-option a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--sb-text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.sub-option a:hover {
+  background: var(--sb-bg-hover);
+  color: var(--sb-accent);
+}
+.sub-option .text { font-size: 13px; color: inherit; font-weight: 500; }
+.sub-option .text:hover { color: var(--sb-accent); }
+
+/* ---------- logout (open state) — ghost button ----------
+   The <Link> wrapping .aa1 is the actual flex child of .sidebar1; make it a
+   stretched flex container so the button inside can fill the width. */
+.sidebar1 > a {
+  display: flex;
+  align-self: stretch;
+  text-decoration: none;
+  flex: 0 0 auto;
 }
 
 .aa1 {
-  --primary-color: #c27542;
-  --secondary-color: #ffffff;
-  --hover-color: #33485e;
+  --primary-color: var(--sb-accent);
+  --secondary-color: var(--sb-text);
+  --hover-color: rgba(255, 123, 114, 0.08);
   --arrow-width: 10px;
   --arrow-stroke: 2px;
-  box-sizing: border-box;
-  left: 23%;
-  top: 78.2%;
-  position: absolute;
-  border: 0;
-  border-radius: 20px;
-  color: var(--secondary-color);
-  /* padding: 1em 1.8em; */
-  background: var(--primary-color);
+  flex: 1 1 auto;
+  margin: 8px 12px 12px;
+  padding: 9px 14px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: var(--sb-text);
   display: flex;
-  transition: 0.2s background;
   align-items: center;
-  gap: 0.6em;
-  font-weight: bold;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-
+.aa1:hover {
+  background: var(--hover-color);
+  border-color: rgba(255, 123, 114, 0.3);
+  color: var(--sb-danger);
+}
 .aa1 .arrow-wrapper {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
-
 .aa1 .arrow {
-  margin-top: 1px;
   width: var(--arrow-width);
-  background: var(--primary-color);
   height: var(--arrow-stroke);
+  background: currentColor;
   position: relative;
-  transition: 0.2s;
+  transition: 0.15s;
 }
-
 .aa1 .arrow::before {
   content: "";
-  box-sizing: border-box;
   position: absolute;
-  border: solid var(--secondary-color);
+  border: solid currentColor;
   border-width: 0 var(--arrow-stroke) var(--arrow-stroke) 0;
-  display: inline-block;
   top: -3px;
   right: 3px;
-  transition: 0.2s;
   padding: 3px;
+  transition: 0.15s;
   transform: rotate(-45deg);
 }
+.aa1:hover .arrow { background: currentColor; }
+.aa1:hover .arrow::before { right: 0; }
 
-.aa1:hover {
-  background-color: var(--hover-color);
+/* legacy .logout class is unused now but kept harmless if referenced anywhere */
+.logout { display: none; }
+
+/* ---------- footer ---------- */
+.sidebar-footer {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 10px 12px 14px;
+  background: transparent;
+  color: var(--sb-text-muted);
+  font-size: 11px;
+  border-top: 1px solid var(--sb-divider);
 }
+.sidebar-footer p { margin: 0; color: inherit; }
 
-.aa1:hover .arrow {
-  background: var(--secondary-color);
-}
+/* ---------- closed (collapsed) state ---------- */
+.sidebar1.closed .sidebar-header2 { padding: 12px 0; }
+.sidebar1.closed .company-logo1 { width: 36px; max-height: 36px; }
+.sidebar1.closed .text,
+.sidebar1.closed .toggle-button-1,
+.sidebar1.closed .sub-options,
+.sidebar1.closed > a,
+.sidebar1.closed .aa1,
+.sidebar1.closed .sidebar-footer { display: none; }
 
-.aa1:hover .arrow:before {
-  right: 0;
-}
-
-.sidebar1.sidebar1.closed{
-  overflow: hidden;
-}
-
-.sidebar-option1 {
-  position: relative;
-}
-
-.toggle-button-1 {
-  position: absolute;
-  padding: 15px;
-  right: 10px; 
-  top: -20%;
-  /* transform: translateY(-50%); */
-  background-color: transparent;
-  border: none;
-  border-radius: 40%;
+/* When closed, the standalone BoxArrowRight icon is the logout target. */
+.sidebar1.closed > .sidebar-icon {
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 8px auto 12px;
   cursor: pointer;
-  outline: none;
+  color: var(--sb-text-muted);
+  transition: color 0.15s ease;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
 }
+.sidebar1.closed > .sidebar-icon:hover { color: var(--sb-danger); }
 
-.toggle-button-1:hover {
-  background-color: transparent;
+.sidebar1.closed .sidebar-options1 { padding: 8px 6px; }
+.sidebar1.closed .sidebar-option1 {
+  justify-content: center;
+  padding: 10px 0;
 }
+.sidebar1.closed .sidebar-option1 a { justify-content: center; }
+.sidebar1.closed .sidebar-option1.active::before { display: none; }
+.sidebar1.closed .sidebar-icon { font-size: 18px; }
 
-.sub-options {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* hover-to-expand restores everything (note: in closed state, the .aa1
+   button isn't in the DOM — the BoxArrowRight icon is — so don't unhide
+   .aa1 on hover). */
+.sidebar1.closed:hover { width: var(--sb-width-open); }
+.sidebar1.closed:hover .sidebar-header2 { padding: 14px 12px 12px; }
+.sidebar1.closed:hover .company-logo1 { width: 100px; max-height: 50px; }
+.sidebar1.closed:hover .text { display: inline; }
+.sidebar1.closed:hover .toggle-button-1 { display: flex; }
+.sidebar1.closed:hover .sub-options { display: flex; }
+.sidebar1.closed:hover .sidebar-footer { display: block; }
+.sidebar1.closed:hover .sidebar-options1 { padding: 10px 8px; }
+.sidebar1.closed:hover .sidebar-option1 {
+  justify-content: flex-start;
+  padding: 8px 12px;
 }
+.sidebar1.closed:hover .sidebar-option1 a { justify-content: flex-start; }
+.sidebar1.closed:hover .sidebar-option1.active::before { display: block; }
+.sidebar1.closed:hover .sidebar-icon { font-size: 16px; }
 
-.sub-option {
-  padding: 3px 0;
-}
-
-.sub-option .text {
-  color: #BFB1AE;
-  text-align: center;
-}
-
-.sub-option .text:hover {
-  color: #ffa353;
-}
-
-/* Add smooth transition */
-.toggle-button-1 {
-  transition: all 0.3s ease;
-}
-
-/* Remove blue box */
-.toggle-button-1:focus {
-  outline: none;
-}
-
-.sidebar1.closed {
-  width: 70px; /* Adjusted to 10% of original width */
-}
-
-.sidebar-header2 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.company-logo1 {
-  width: 150px;
-  height: 100px;
-}
-
-.company-name {
-  color: #ffa353;
-  font-size: 24px;
-  text-align: center;
-}
-
-.sidebar-options1 {
-  list-style: none;
-  list-style-type: none;
-  padding: 0;
-}
-
-.sidebar-option1 {
-  padding: 5px 20px;
-  color: #ffffff;
-  transition: background-color 0.3s ease;
-  text-decoration: none; /* Remove underline */
-  margin-bottom: 10px; /* Add some spacing between options */
-  cursor: pointer;
-}
-
-.sidebar-option1:hover {
-  background-color: #2b3b4e;
-}
-
-.sidebar-option1.active {
-  background-color: #2b3b4e; /* Change background color of active route */
-  border-radius: 50px;
-}
-
-.sidebar-icon {
-  color: #ffa353;
-  margin-right: 10px;
-}
-
-.text {
-  color: #bfb1ae;
-  font-size: 17px;
-}
-
-.sidebar1.closed .aa1 {
-  /* position: relative; */
-  
-  padding: 9px;
-  left: 0px;
-}
-
-.logout {
-  position: absolute;
-  top: 79%;
-  left: 420px; /* Adjust the distance from the left */
-  display: block;
-  padding: 10px 15px;
-  background-color: #ffa353;
-  color: #000000;
-  text-decoration: none;
-  text-align: start;
-  transition: background-color 0.3s ease;
-  border-radius: 50px;
-}
-
-.logout:hover {
-  background-color: #101924;
-  color: #ffa353;
-}
-
-/* Media Query for Responsive Design - Tablet */
-@media (max-width: 1024px) {
-  .sidebar1 {
-    width: 200px; 
-  }
-}
-
-/* Media Query for Responsive Design - Mobile */
-@media (max-width: 768px) {
-  .sidebar1 {
-    width: 45%; 
-    padding-top: 60px; 
-  }
-  .sidebar1.closed {
-    width: 0%;
-  }
-
-  .company-logo1 {
-    width: 120px; 
-    height: 80px;
-  }
-
-  .company-name {
-    font-size: 20px; /* Adjust font size */
-  }
-
-  .sidebar-option1 {
-    padding: 15px 16px; /* Adjust option padding */
-    margin: -2px -2px -2px -2px;
-  }
-
-  .logout {
-    left: 10px; /* Adjust logout button position */
-  }
-
-  .sidebar1.closed .toggle-button {
-    left: 10%;
-  }
-}
-
-/* Toggle button */
+/* ---------- floating round toggle (outside sidebar) ---------- */
 .toggle-button {
   position: fixed;
-  bottom: 85%;
-  left: 1%;
-  /* transform: translateX(-50%); */
-  background-color: #e69f1d;
-  border: none;
-  padding: 8px;
-  border-radius: 50%;
-  z-index: 999;
+  top: 14px;
+  left: 14px;
+  background: rgba(14, 20, 32, 0.85);
+  color: var(--sb-text);
+  border: 1px solid var(--sb-divider);
+  padding: 6px;
+  border-radius: 8px;
+  z-index: 1000;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-
-.toggle-button:active {
-  transform: scale(0.95);
+.toggle-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
 }
+.toggle-button:active { transform: scale(0.96); }
+.toggle-button svg { width: 14px; height: 14px; }
 
-.toggle-button svg {
-  width: 20px;
-  height: 20px;
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .sidebar1 { width: 220px; }
 }
-
-.sidebar-footer {
-  position: absolute;
-  text-align: center;
-  height: 70px;
-  bottom: 0;
-  width: 99%;
-  text-align: center;
-  padding-bottom: 18px;
-  background-color: #2c3e50;
-  color: wheat;
-}
-
-/* Smooth transition effect */
-.sidebar1.open .toggle-button {
-  transform: translateX(-50%) rotate(0deg);
-}
-
-.sidebar1.closed .toggle-button {
-  transform: translateX(-50%) rotate(180deg);
-  position: absolute;
-  left: 40%;
-}
-
-/* Hover effect to expand sidebar */
-.sidebar1:hover {
-  width: 240px; /* Expand sidebar on hover */
-}
-
-.sidebar1.closed  .sidebar-header2{
-  display: none;
-}
-
-.sidebar1.closed .sidebar-footer{
-  display: none;
-}
-
-.sidebar1.closed:hover .sidebar-footer{
-  display: block;
-}
-
-.sidebar1.closed .text{
-  display: none;
-}
-
-.sidebar1.closed .logout{
-  display: none;
-}
-
-.sidebar1.closed:hover .logout{
-  display: block;
-}
-
-/* Hide text when sidebar is closed */
-.sidebar1.closed .sidebar-header2 {
-  display: none;
-}
-
-.sidebar1.closed:hover .text{
-  display: inline-block;
-  margin-left: 10px;
-}
-
-/* Show text when sidebar is hovered or open */
-.sidebar1:hover .sidebar-header2,
-.sidebar1.open .sidebar-header2 {
-  display: block;
-}
-
-.sidebar1.closed:hover {
-  width: 250px; /* Adjusted width when closed and hovered */
-  transition: width 0.3s ease;
-}
-
-/* Hide text when sidebar is closed */
-
-
-/* Adjust icon spacing when sidebar is closed */
-.sidebar1.closed .sidebar-icon {
-  margin-right: 0;
-  size: 30px;
-  margin-left: auto;
-  margin-right: auto;
- 
-}
-
-.sidebar1.closed .sidebar-options1{
-  margin-top: 124px;
-}
-
-.sidebar1.closed:hover .sidebar-options1{
-  margin-top: 10px;
-}
-
-.sidebar1.closed:hover .logout{
-  left: 2px;
+@media (max-width: 768px) {
+  .sidebar1 { width: 240px; padding-top: 0; }
+  .sidebar1.closed { width: 0; border-right: none; }
+  .toggle-button { top: 10px; left: 10px; }
 }
